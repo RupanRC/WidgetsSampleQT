@@ -1,0 +1,12 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "plugin": [
+    "@zenobius/opencode-skillful"
+  ],
+  "mcp": {
+    "qtcreator": {
+      "type": "remote",
+      "url": "http://127.0.0.1:3001/sse"
+    }
+  }
+}
