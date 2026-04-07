@@ -45,74 +45,80 @@ void MainWindow::setupUI()
     formLayout->setSpacing(12);
     formLayout->setContentsMargins(16, 16, 16, 16);
 
-    labelWidget = new QLabel("Hello, Qt Widgets!", scrollContent);
+    labelWidget = new QLabel("GIS Map Configuration", scrollContent);
     labelWidget->setStyleSheet("font-weight: bold; color: #2196F3;");
-    formLayout->addRow("QLabel:", labelWidget);
+    formLayout->addRow("Configuration Title:", labelWidget);
 
-    buttonWidget = new QPushButton("Click Me", scrollContent);
-    formLayout->addRow("QPushButton:", buttonWidget);
+    buttonWidget = new QPushButton("Load Map", scrollContent);
+    formLayout->addRow("Action:", buttonWidget);
 
     lineEditWidget = new QLineEdit(scrollContent);
-    lineEditWidget->setPlaceholderText("Type something here...");
-    formLayout->addRow("QLineEdit:", lineEditWidget);
+    lineEditWidget->setPlaceholderText("Enter Location...");
+    formLayout->addRow("Location Search:", lineEditWidget);
 
     textEditWidget = new QTextEdit(scrollContent);
-    textEditWidget->setPlaceholderText("Multi-line text...");
+    textEditWidget->setPlaceholderText("Enter GeoJSON...");
     textEditWidget->setMaximumHeight(80);
-    formLayout->addRow("QTextEdit:", textEditWidget);
+    formLayout->addRow("Custom Data:", textEditWidget);
 
-    checkBoxWidget = new QCheckBox("Enable feature", scrollContent);
-    formLayout->addRow("QCheckBox:", checkBoxWidget);
+    checkBoxWidget = new QCheckBox("Enable Vector Snapping", scrollContent);
+    formLayout->addRow("Snapping Options:", checkBoxWidget);
 
     radioGroupBox = new QGroupBox(scrollContent);
     QVBoxLayout *radioLayout = new QVBoxLayout(radioGroupBox);
-    QRadioButton *radio1 = new QRadioButton("Option A", radioGroupBox);
-    QRadioButton *radio2 = new QRadioButton("Option B", radioGroupBox);
-    QRadioButton *radio3 = new QRadioButton("Option C", radioGroupBox);
+    QRadioButton *radio1 = new QRadioButton("Satellite", radioGroupBox);
+    QRadioButton *radio2 = new QRadioButton("Terrain", radioGroupBox);
+    QRadioButton *radio3 = new QRadioButton("Street", radioGroupBox);
     radio1->setChecked(true);
     radioLayout->addWidget(radio1);
     radioLayout->addWidget(radio2);
     radioLayout->addWidget(radio3);
     radioLayout->addStretch();
-    formLayout->addRow("QRadioButton:", radioGroupBox);
+    formLayout->addRow("Base Map Layer:", radioGroupBox);
 
     comboBoxWidget = new QComboBox(scrollContent);
-    comboBoxWidget->addItems({"Red", "Green", "Blue", "Yellow"});
-    formLayout->addRow("QComboBox:", comboBoxWidget);
+    comboBoxWidget->addItems({"EPSG:4326", "EPSG:3857"});
+    formLayout->addRow("Map Projection:", comboBoxWidget);
 
     spinBoxWidget = new QSpinBox(scrollContent);
-    spinBoxWidget->setRange(0, 100);
-    spinBoxWidget->setValue(42);
-    formLayout->addRow("QSpinBox:", spinBoxWidget);
+    spinBoxWidget->setRange(0, 22);
+    spinBoxWidget->setValue(10);
+    formLayout->addRow("Zoom Level:", spinBoxWidget);
 
     sliderWidget = new QSlider(Qt::Horizontal, scrollContent);
     sliderWidget->setRange(0, 100);
-    sliderWidget->setValue(50);
-    formLayout->addRow("QSlider:", sliderWidget);
+    sliderWidget->setValue(100);
+    formLayout->addRow("Layer Opacity:", sliderWidget);
 
     progressBarWidget = new QProgressBar(scrollContent);
-    progressBarWidget->setValue(65);
-    formLayout->addRow("QProgressBar:", progressBarWidget);
+    progressBarWidget->setValue(0);
+    formLayout->addRow("Tile Download Progress:", progressBarWidget);
 
     dateEditWidget = new QDateEdit(scrollContent);
     dateEditWidget->setCalendarPopup(true);
     dateEditWidget->setDate(QDate::currentDate());
-    formLayout->addRow("QDateEdit:", dateEditWidget);
+    formLayout->addRow("Temporal Filter (Date):", dateEditWidget);
 
     dialWidget = new QDial(scrollContent);
-    dialWidget->setRange(0, 100);
-    dialWidget->setValue(30);
+    dialWidget->setRange(0, 360);
+    dialWidget->setValue(0);
     dialWidget->setMaximumHeight(80);
-    formLayout->addRow("QDial:", dialWidget);
+    formLayout->addRow("Map Rotation (Degrees):", dialWidget);
 
     lcdNumberWidget = new QLCDNumber(scrollContent);
-    lcdNumberWidget->setDigitCount(5);
-    lcdNumberWidget->display(12345);
+    lcdNumberWidget->setDigitCount(9);
+    lcdNumberWidget->display(40.7128); // Mock Latitude
     lcdNumberWidget->setMaximumHeight(50);
-    formLayout->addRow("QLCDNumber:", lcdNumberWidget);
+    formLayout->addRow("Coordinate (Lat):", lcdNumberWidget);
+
+    lonLcdNumberWidget = new QLCDNumber(scrollContent);
+    lonLcdNumberWidget->setDigitCount(9);
+    lonLcdNumberWidget->display(-74.0060); // Mock Longitude
+    lonLcdNumberWidget->setMaximumHeight(50);
+    formLayout->addRow("Coordinate (Lon):", lonLcdNumberWidget);
 
     calendarWidget = new QCalendarWidget(scrollContent);
     calendarWidget->setMaximumHeight(200);
     calendarWidget->setSelectedDate(QDate::currentDate());
-    formLayout->addRow("QCalendarWidget:", calendarWidget);
+    formLayout->addRow("Acquisition Date:", calendarWidget);
 }

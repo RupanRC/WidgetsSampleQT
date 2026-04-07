@@ -63,6 +63,7 @@ private:
     QDateEdit *dateEditWidget;
     QDial *dialWidget;
     QLCDNumber *lcdNumberWidget;
+    QLCDNumber *lonLcdNumberWidget;
     QCalendarWidget *calendarWidget;
 
     // Tab 2: Data Views
